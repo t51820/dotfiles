@@ -1,9 +1,9 @@
 [user]
-	name = tyler
-	email = tyler
+    name = t
+    email = noreply@example.invalid
 [core]
 	editor = vim
-	excludesfile = /Users/tyler/.gitignore_global
+	excludesfile = ~/.gitignore_global
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f

@@ -4,10 +4,10 @@
 # It will also check if the laptop is charging or not.
 # If you want to run this script automatically, you can add it to your crontab.
 # To do so, run "crontab -e" and add the following line:
-# */5 * * * * /bin/bash /home/tyler/.rep/dotfiles/bin/batterycheck
+# # */5 * * * * /bin/bash "$HOME/dotfiles/bin/batterycheck"
 
-# Percentage threshold. 
-# If all batteries are below this threshold, you will be notified. 
+# Percentage threshold.
+# If all batteries are below this threshold, you will be notified.
 # Change this to your liking.
 LOW_THRESHOLD=20
 CRITICAL_THRESHOLD=10
