@@ -71,3 +71,5 @@ move_exts stl stl
 move_exts org org
 move_exts ical calendar
 move_exts ics calendar
+move_exts pkpass wallet
+move_exts pkpasses wallet
