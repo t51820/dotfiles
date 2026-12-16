@@ -1,43 +1,33 @@
-# Repositories can be in any of these
-repdirs=(
-    "$HOME/.rep"
-    "$HOME/Desktop/Repositories"
-    "$HOME/Desktop/rep"
-    "$HOME/Repositories"
-    "$HOME/rep"
-)
-for dir in "${repdirs[@]}"; do
-    if [[ -x "$dir" ]]; then
-        REPDIR="$dir"
-        break
-    fi
-done
+# Go to repositories
+function rep { 
+    for dir in "$HOME/rep" "$HOME/.rep"; do
+        if [[ -x "$dir" ]]; then
+            cd "$dir"
+            break
+        fi
+    done
+}
 
-# Dotfiles can be in any of these
-dotdirs=(
-    "$HOME/dotfiles"
-    "$HOME/.dotfiles"
-)
-for dir in "${dotdirs[@]}"; do
-    if [[ -x "$dir" ]]; then
-        DOTFILES="$dir"
-        break
-    fi
-done
+# Go to dotfiles
+function dots {
+    for dir in "$HOME/dotfiles" "$HOME/.dotfiles"; do
+        if [[ -x "$dir" ]]; then
+            cd "$dir"
+            break;
+        fi
+    done
+}
 
 # Add paths
-PATH="$PATH:$DOTFILES/bin"
 PATH="$PATH:$HOME/.bin"
 PATH="$PATH:$HOME/.cargo/bin"
+PATH="$PATH:$HOME/.dotfiles/bin"
 PATH="$PATH:$HOME/.ghcup/bin"
 PATH="$PATH:$HOME/.local/bin"
-PATH="$PATH:$HOME/.opend/bin"
 PATH="$PATH:$HOME/.nix-profile/bin"
+PATH="$PATH:$HOME/.opend/bin"
+PATH="$PATH:$HOME/dotfiles/bin"
 PATH="$PATH:/sbin:/usr/sbin:/usr/local/sbin"
-PATH="$PATH:/usr/sbin"
-
-# Don't show warning on MacOS
-export BASH_SILENCE_DEPRECATION_WARNING=1
 
 # Program settings
 export HOMEBREW_NO_ANALYTICS=1
@@ -46,6 +36,9 @@ export HOMEBREW_NO_UPDATE_REPORT_NEW=1
 
 # Export editor
 export EDITOR=vim
+
+# Don't show warning on MacOS
+export BASH_SILENCE_DEPRECATION_WARNING=1
 
 # Do not bother me on typos
 unset command_not_found_handle
@@ -60,12 +53,10 @@ PS1="\u@\h:\w$SYMBOL "
 # Aliases
 alias desk='cd $HOME/Desktop'
 alias down='cd $HOME/Downloads'
-alias dots='cd $DOTFILES'
 alias eza='eza --color=auto'
 alias ls='ls --color=auto'
 alias oh='o .'
 alias pls='!!'
-alias rep='cd $REPDIR'
 alias rm='rm -i'
 alias su='su -l -c "cd $(pwd) && bash"'
 
